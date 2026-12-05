@@ -3,7 +3,8 @@
 make_figures.py
 ===============
 Regenerates the index-dependent manuscript figures from the deposited
-extracted-signal dataset under the baseline specification (Section 3.6):
+extracted-signal dataset under the primary S+B specification (fourth revision,
+Section 3.6); pass --spec SIB for the three-component alternative:
 
     figure3.png  Figure 2  AQI temporal evolution, observed vs fixed 2019 composition (95% CI)
     figure1.png  Figure 4  AQI by application
@@ -162,11 +163,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/extracted_signals.csv")
     ap.add_argument("--out", default="figures")
+    ap.add_argument("--spec", default="SB", choices=["SB", "SIB"])
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     df = load(a.data)
     s, i, b = build_components(df)
-    df["AQI"] = aqi(s, i, b)
+    df["AQI"] = aqi(s, i, b, (0.5, 0.0, 0.2) if a.spec == "SB" else (0.5, 0.3, 0.2))
     temporal(df, out / "figure3.png")
     by_app(df, out / "figure1.png")
     by_country(df, out / "figure2.png")

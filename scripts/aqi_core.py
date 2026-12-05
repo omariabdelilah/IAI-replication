@@ -23,6 +23,11 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+# Fourth revision: the primary specification is S+B (weights 0.50/0.20 renormalised
+# to 0.714/0.286); S+I+B (0.50/0.30/0.20) is the declared alternative.
+PRIMARY_WEIGHTS = (0.50, 0.0, 0.20)
+ALTERNATIVE_WEIGHTS = (0.50, 0.30, 0.20)
+
 SENTIMENT_SCORE = {"positive": 1.0, "mixed": 0.5, "neutral": 0.3, "negative": 0.0}
 ALPHA, BETA, GAMMA = 0.50, 0.30, 0.20
 

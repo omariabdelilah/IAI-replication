@@ -136,6 +136,15 @@ def main():
                                   round(np.average(lw["AQI"], weights=lw["w"]), 3)]
     R["poststrat_gap"] = round(R["poststrat_group_means"][0] - R["poststrat_group_means"][1], 3)
     R["base_gap"] = round(hw["AQI"].mean() - lw["AQI"].mean(), 3)
+    # fourth revision: the same quantities under the primary S+B specification
+    R["poststrat_SB"] = {
+        app: dict(base=round(base_sb[app], 3), reweighted=round(rew_sb[app], 3),
+                  diff=round(rew_sb[app] - base_sb[app], 3))
+        for app in APP_ORDER}
+    R["poststrat_group_means_SB"] = [round(np.average(hw["SB"], weights=hw["w"]), 3),
+                                     round(np.average(lw["SB"], weights=lw["w"]), 3)]
+    R["poststrat_gap_SB"] = round(R["poststrat_group_means_SB"][0] - R["poststrat_group_means_SB"][1], 3)
+    R["base_gap_SB"] = round(hw["SB"].mean() - lw["SB"].mean(), 3)
     # star-rating ranking of applications, full capped vs retained
     rr_full = c.groupby("app")["rating"].mean(); rr_ret = c[~c["removed"]].groupby("app")["rating"].mean()
     R["star_ranking_tau_full_vs_retained"] = round(kendall(rr_full, rr_ret), 3)
