@@ -297,10 +297,13 @@ means Arabic, French and English specifically.
 ## Citation
 
 ```bibtex
-@article{
+@article{omari2026aqi,
+  author  = {Omari, Abdelilah and Satauri, Imane},
   title   = {Beyond Adoption: An Interpretable, Review-Based Index of FinTech
              Adoption Quality --- Evidence from Six African Mobile Finance
              Applications},
+  journal = {Scientific African},
+  year    = {2026},
   note    = {Under review}
 }
 ```
